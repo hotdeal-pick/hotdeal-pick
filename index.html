@@ -3,530 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>오늘의 생필품 최저가 20선</title>
+<title>오늘의 생필품 최저가</title>
 <style>
   :root {
-    --bg: #f6f8fb;
-    --surface: #ffffff;
-    --surface-sub: #f1f5f9;
-    --border: #e2e8f0;
-    --text: #0f172a;
-    --text-sub: #475569;
-    --text-muted: #64748b;
-    --accent: #1d4ed8;
-    --accent-hover: #1e40af;
-    --accent-soft: #eff6ff;
-    --coupang: #e11d48;
-    --coupang-soft: #fff1f2;
-    --toss: #0064ff;
-    --toss-soft: #eff6ff;
-    --discount-bg: #fff7ed;
-    --discount-text: #ea580c;
-    --radius: 16px;
-    --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
-    --shadow-hover: 0 10px 24px rgba(15, 23, 42, 0.08);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-sub: #1e293b;
-      --border: #1f2937;
-      --text: #f8fafc;
-      --text-sub: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --coupang: #fb7185;
-      --coupang-soft: rgba(244, 63, 94, 0.14);
-      --toss: #60a5fa;
-      --toss-soft: rgba(59, 130, 246, 0.14);
-      --discount-bg: rgba(234, 88, 12, 0.16);
-      --discount-text: #fb923c;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.35);
-    }
+    --bg: #f2f3f5; --surface: #fff; --surface-sub: #f6f7f9; --border: #e6e8eb;
+    --text: #111; --text-sub: #555; --text-muted: #888;
+    --sale: #f0302b; --accent: #ff5a1f; --accent-hover: #e94a10;
+    --toss: #0064ff; --toss-soft: #e8f1ff; --coupang: #ff5a1f; --coupang-soft: #fff1ea;
+    --radius: 12px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    padding-bottom: calc(40px + env(safe-area-inset-bottom));
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-
-  /* Header */
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: color-mix(in srgb, var(--surface) 90%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar-inner {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    font-size: 14.5px;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-  }
-  .brand-logo {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
-    background: var(--accent);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-  .topbar-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .btn-pill {
-    padding: 6px 10px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-sub);
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-  .btn-pill.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-
-  /* Main Container */
-  .container {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 24px 16px 0;
-  }
-
-  /* Hero */
-  .hero {
-    margin-bottom: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(24px, 4vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.25;
-    margin-bottom: 8px;
-  }
-  .hero-sub {
-    color: var(--text-sub);
-    font-size: 14px;
-    margin-bottom: 14px;
-  }
-  .disclosure {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 14px;
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-
-  /* Controls */
-  .controls-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 22px 0 12px;
-  }
-  .controls-head h2 {
-    font-size: 16px;
-    font-weight: 800;
-  }
-  .controls-head span {
-    font-size: 12px;
-    color: var(--text-muted);
-  }
-  .controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-  }
-  .cats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-  .cat-btn {
-    padding: 7px 13px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-sub);
-    transition: all 0.15s;
-  }
-  .cat-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .cat-btn .cnt {
-    opacity: 0.75;
-    font-weight: 600;
-    margin-left: 3px;
-  }
-  .search-sort {
-    display: flex;
-    gap: 8px;
-    flex: 1 1 260px;
-    justify-content: flex-end;
-  }
-  .search-input {
-    flex: 1;
-    max-width: 240px;
-    min-width: 140px;
-    padding: 8px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    outline: none;
-  }
-  .search-input:focus {
-    border-color: var(--accent);
-  }
-  .sort-select {
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-    outline: none;
-  }
-
-  /* Admin Bar */
-  .admin-bar {
-    display: none;
-    background: var(--accent-soft);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+         background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: -0.2px; }
+  button, input, select { font: inherit; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); }
+  .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 16px; white-space: nowrap; min-width: 0; }
+  .brand span { overflow: hidden; text-overflow: ellipsis; }
+  .brand-logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #ff7a2f, #f0302b); color: #fff;
+                display: grid; place-items: center; font-size: 16px; font-weight: 900; }
+  .topbar-actions { display: flex; gap: 6px; }
+  .btn-pill { white-space: nowrap; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 6px 10px; font-size: 12px; color: var(--text-sub); cursor: pointer; }
+  .btn-pill.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 0 40px; }
+  .hero { background: linear-gradient(120deg, #ff6a2b 0%, #f0302b 100%); color: #fff; padding: 22px 18px 18px; }
+  .hero h1 { font-size: 22px; font-weight: 900; line-height: 1.3; }
+  .hero-sub { margin-top: 6px; font-size: 13.5px; opacity: .92; line-height: 1.5; }
+  .disclosure { margin-top: 12px; background: rgba(255,255,255,.16); border-radius: 10px; padding: 9px 11px; font-size: 12px; line-height: 1.5; }
+  .admin-bar { display: none; margin: 12px 16px 0; padding: 12px 14px; background: #fffbe6; border: 1px solid #ffe58f; border-radius: var(--radius);
+               font-size: 13px; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
   .admin-bar.open { display: flex; }
-  .admin-info {
-    font-size: 13px;
-    color: var(--text);
-  }
-  .admin-info strong { font-weight: 800; }
-  .admin-btns {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .btn-primary-sm {
-    padding: 8px 13px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .btn-outline-sm {
-    padding: 8px 13px;
-    border-radius: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  /* Grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: transform 0.16s, box-shadow 0.16s;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
-  }
-  .card-visual {
-    height: 132px;
-    background: var(--surface-sub);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    padding: 16px;
-  }
-  .unit-chip {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 3px 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--text-sub);
-  }
-  .card-body {
-    padding: 14px 16px 16px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    gap: 8px;
-  }
-  .badges {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 8px;
-    border-radius: 6px;
-  }
-  .badge.coupang { background: var(--coupang-soft); color: var(--coupang); }
-  .badge.toss { background: var(--toss-soft); color: var(--toss); }
-  .badge.kind { background: var(--surface-sub); color: var(--text-muted); }
-
-  .card-title {
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.38;
-    letter-spacing: -0.01em;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card-desc {
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.4;
-  }
-  .price-row {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: auto;
-    padding-top: 4px;
-  }
-  .price-now {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .price-orig {
-    font-size: 12px;
-    color: var(--text-muted);
-    text-decoration: line-through;
-  }
-  .price-disc {
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 2px 6px;
-    border-radius: 6px;
-    background: var(--discount-bg);
-    color: var(--discount-text);
-  }
-  .btn-check {
-    width: 100%;
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text-sub);
-    text-align: center;
-  }
-  .btn-check:hover { background: var(--surface-sub); }
-
-  .btn-buy {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-    text-align: center;
-    display: block;
-  }
-  .btn-buy.coupang { background: var(--accent); }
-  .btn-buy.coupang:hover { background: var(--accent-hover); }
-  .btn-buy.toss { background: var(--toss); }
-  .btn-buy.nolink {
-    background: var(--surface-sub);
-    color: var(--text-muted);
-    border: 1px dashed var(--border);
-  }
-
-  .link-editor {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    padding-top: 6px;
-    border-top: 1px dashed var(--border);
-  }
-  .link-editor.open { display: flex; }
-  .link-input {
-    width: 100%;
-    padding: 7px 9px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface-sub);
-    color: var(--text);
-    font-size: 12px;
-  }
-
-  /* Modal */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    z-index: 60;
-  }
+  .btn-primary-sm { background: var(--text); color: #fff; border: 0; border-radius: 8px; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+  .controls-head { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 16px 6px; }
+  .controls-head h2 { font-size: 17px; font-weight: 800; }
+  .controls-head span { font-size: 12px; color: var(--text-muted); }
+  .controls-row { position: sticky; top: 53px; z-index: 10; background: var(--bg); padding: 6px 16px 10px; display: flex; flex-direction: column; gap: 8px; }
+  .cats { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-btn { flex: none; border: 1px solid var(--border); background: #fff; border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 600; color: var(--text-sub); cursor: pointer; }
+  .cat-btn .cnt { color: var(--text-muted); font-weight: 500; margin-left: 2px; }
+  .cat-btn.active { background: var(--text); border-color: var(--text); color: #fff; }
+  .cat-btn.active .cnt { color: #ccc; }
+  .search-sort { display: flex; gap: 6px; }
+  .search-input { flex: 1; min-width: 0; border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 9px 12px; font-size: 14px; }
+  .sort-select { border: 1px solid var(--border); background: #fff; border-radius: 10px; padding: 9px 8px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 0 12px; }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 16px; } .controls-row { flex-direction: row; justify-content: space-between; } .search-sort { width: 360px; } }
+  @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } .hero { border-radius: 0 0 18px 18px; padding: 30px 28px 24px; } .hero h1 { font-size: 28px; } }
+  .card { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .card-visual { position: relative; aspect-ratio: 1 / 1; background: #fafafa; display: grid; place-items: center; overflow: hidden; }
+  .card-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .card-visual svg { width: 46%; height: 46%; }
+  .sale-badge { position: absolute; top: 8px; left: 8px; background: var(--sale); color: #fff; font-weight: 900; font-size: 13px; padding: 3px 7px; border-radius: 6px; }
+  .plat-badge { position: absolute; bottom: 8px; left: 8px; font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.92); }
+  .plat-badge.toss { color: var(--toss); } .plat-badge.coupang { color: var(--coupang); }
+  .card-body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .badges { display: none; }
+  .card-title { font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px; }
+  .price-orig { font-size: 12px; color: var(--text-muted); text-decoration: line-through; }
+  .price-row { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .price-disc { color: var(--sale); font-weight: 900; font-size: 17px; }
+  .price-now { font-size: 18px; font-weight: 900; }
+  .unit-chip { align-self: flex-start; font-size: 11.5px; font-weight: 700; color: #0a7a3d; background: #e9f8ef; padding: 2px 7px; border-radius: 5px; }
+  .card-desc { font-size: 12px; color: var(--text-sub); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .btn-check { margin-top: auto; background: none; border: 0; padding: 4px 0 0; text-align: left; font-size: 12px; color: var(--text-muted); cursor: pointer; }
+  .btn-buy { display: block; text-align: center; text-decoration: none; border: 0; border-radius: 9px; padding: 9px 8px; font-size: 13.5px; font-weight: 800; color: #fff; cursor: pointer; width: 100%; }
+  .btn-buy.toss { background: var(--toss); } .btn-buy.coupang { background: var(--accent); } .btn-buy.coupang:hover { background: var(--accent-hover); }
+  .btn-buy.nolink { background: var(--surface-sub); color: var(--text-muted); border: 1px dashed var(--border); }
+  .link-editor { display: none; } .link-editor.open { display: block; }
+  .link-input { width: 100%; border: 1px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; }
+  .footer { margin: 24px 16px 0; font-size: 12px; color: var(--text-muted); line-height: 1.6; display: grid; gap: 6px; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    max-width: 460px;
-    width: 100%;
-    max-height: 85vh;
-    overflow-y: auto;
-    padding: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-  }
-  .modal-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .modal-head h3 {
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.35;
-  }
-  .modal-close {
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    background: var(--surface-sub);
-    font-size: 16px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  .modal-sec {
-    margin-bottom: 14px;
-  }
-  .modal-sec h4 {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-  .modal-sec p, .modal-sec li {
-    font-size: 13.5px;
-    color: var(--text-sub);
-    line-height: 1.55;
-  }
-  .modal-sec ul {
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  /* Footer */
-  .footer {
-    margin-top: 36px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .toast {
-    position: fixed;
-    bottom: calc(20px + env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: #0f172a;
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.2s;
-    z-index: 80;
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
+  .modal { background: #fff; width: 100%; max-width: 520px; border-radius: 18px 18px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); max-height: 85vh; overflow: auto; }
+  @media (min-width: 640px) { .modal-backdrop { align-items: center; } .modal { border-radius: 18px; } }
+  .modal-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .modal-head h3 { font-size: 16px; line-height: 1.4; }
+  .modal-close { border: 0; background: var(--surface-sub); width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; flex: none; }
+  .modal-sec { margin-bottom: 14px; font-size: 14px; line-height: 1.6; color: var(--text-sub); }
+  .modal-sec h4 { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .modal-sec ul { padding-left: 18px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: #222; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .25s; pointer-events: none; z-index: 60; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -546,7 +104,7 @@
 
 <main class="container">
   <section class="hero">
-    <h1>오늘 바로 담는 생필품 최저가 20선</h1>
+    <h1>오늘 바로 담는 생필품 최저가</h1>
     <p class="hero-sub">2026년 12월 11일 오전 기준 쿠팡 골드박스·단가최저가와 토스쇼핑 생필품 특가를 단위당 가격까지 한눈에 비교해 보세요.</p>
     <div class="disclosure">
       이 페이지는 쿠팡 파트너스 및 토스 쇼핑쉐어 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 가격·재고는 실시간으로 변동될 수 있습니다.
@@ -563,16 +121,16 @@
   </section>
 
   <div class="controls-head">
-    <h2 id="count-label">상품 20개</h2>
+    <h2 id="count-label">상품</h2>
     <span>2026-12-11 오전 기준</span>
   </div>
 
   <div class="controls-row">
     <div class="cats" id="cat-group">
-      <button class="cat-btn active" data-cat="all">전체 <span class="cnt">20</span></button>
-      <button class="cat-btn" data-cat="goldbox">쿠팡 골드박스 <span class="cnt">5</span></button>
-      <button class="cat-btn" data-cat="unit">쿠팡 단가최저 <span class="cnt">5</span></button>
-      <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt">10</span></button>
+      <button class="cat-btn active" data-cat="all">전체 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="goldbox">쿠팡 골드박스 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="unit">쿠팡 단가최저 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt"></span></button>
     </div>
     <div class="search-sort">
       <input type="search" class="search-input" id="search-input" placeholder="상품명·품목 검색">
@@ -587,7 +145,7 @@
   <section class="grid" id="product-grid"></section>
 
   <footer class="footer">
-    <div>기준일: 2026년 12월 11일 오전 갱신 · 쿠팡 골드박스 12/11 자 특가(골드박스 투데이) · 쿠팡 단가최저는 단가계산소 12/11 06:xx 집계 · 토스 상품은 라오 님 개별 쉐어링크 10종(4종 12/11 하루특가 진행 중)</div>
+    <div>기준일: 2026년 12월 11일 오전 갱신 · 쿠팡 골드박스 12/11 자 특가(골드박스 투데이) · 쿠팡 단가최저는 단가계산소 12/11 06:xx 집계 · 토스 상품은 라오 님 개별 쉐어링크</div>
     <div>마감된 특가는 판매 페이지에서 평소 가격으로 보일 수 있습니다. 구매 전 최종 가격, 와우/무료배송 조건, 수량을 한 번 더 확인하세요.</div>
   </footer>
 </main>
@@ -819,6 +377,7 @@ const ITEMS = [
   },
   {
     id: "ts_1",
+    img: "https://shopping.toss.im/live/temp/2026-03-18/268e4c6a-1595-43e9-9c1b-f101e5774429.jpeg",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "생수",
@@ -838,6 +397,7 @@ const ITEMS = [
   },
   {
     id: "ts_2",
+    img: "https://shopping.toss.im/live/temp/2026-03-18/268e4c6a-1595-43e9-9c1b-f101e5774429.jpeg",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "생수",
@@ -857,6 +417,7 @@ const ITEMS = [
   },
   {
     id: "ts_3",
+    img: "https://shopping.toss.im/live/temp/2025-11-24/17bf3af3-1a4f-45f0-bd43-f2047cced52a.jpeg",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "구강용품",
@@ -876,6 +437,7 @@ const ITEMS = [
   },
   {
     id: "ts_4",
+    img: "https://shopping.toss.im/live/taca/ai/YzkyYTgz/QUxla3pYR3hoWG1IMTZReWJ6VGs1bk5Qc01hYzFMVG5tTTVrSFdiR3NCbG0.png",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "세탁세제",
@@ -895,6 +457,7 @@ const ITEMS = [
   },
   {
     id: "ts_5",
+    img: "https://shopping.toss.im/live/taca/ai/v2/ODQyMGY2/SXl3OGIza2VYQk9jdzhNRWdPR2g3RXVValp0NmNKeHhad2RlRUdjT1BsND0.png",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "주방용품",
@@ -914,6 +477,7 @@ const ITEMS = [
   },
   {
     id: "ts_6",
+    img: "https://shopping.toss.im/live/temp/2026-09-21/700e7092-4de8-4f4f-9e98-d7e271273554.png",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "섬유유연제",
@@ -933,6 +497,7 @@ const ITEMS = [
   },
   {
     id: "ts_7",
+    img: "https://shopping.toss.im/live/temp/2026-08-10/1e4fe51d-5eff-40b9-82e5-057e3a8529d9.png",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "섬유유연제",
@@ -952,6 +517,7 @@ const ITEMS = [
   },
   {
     id: "ts_8",
+    img: "https://shopping.toss.im/live/temp/2026-09-13/c5515028-dee6-4397-98ee-41240dbd3a83.png",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "주방용품",
@@ -971,6 +537,7 @@ const ITEMS = [
   },
   {
     id: "ts_9",
+    img: "https://shopping.toss.im/live/temp/2025-07-23/b09a7cee-3f0c-4dc7-8e32-6a412bb7b102.jpeg",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "생활세정",
@@ -990,6 +557,7 @@ const ITEMS = [
   },
   {
     id: "ts_10",
+    img: "https://shopping.toss.im/live/temp/2026-01-09/f0621ce9-a0e8-44ae-8307-9099c62ddbc0.jpeg",
     cat: "toss",
     platform: "토스 오늘의특가",
     kind: "식품",
@@ -1052,6 +620,15 @@ function formatPrice(n) {
   return n.toLocaleString("ko-KR") + "원";
 }
 
+function updateCounts() {
+  document.querySelectorAll(".cat-btn").forEach(btn => {
+    const cat = btn.dataset.cat;
+    const n = cat === "all" ? ITEMS.length : ITEMS.filter(it => it.cat === cat).length;
+    btn.querySelector(".cnt").textContent = n;
+    btn.style.display = (cat !== "all" && n === 0) ? "none" : "";
+  });
+}
+
 function render() {
   const q = document.getElementById("search-input").value.trim().toLowerCase();
   const sort = document.getElementById("sort-select").value;
@@ -1074,23 +651,23 @@ function render() {
     const card = document.createElement("article");
     card.className = "card";
 
+    const visual = it.img
+      ? `<img src="${it.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(document.createRange().createContextualFragment(SVGS['${it.icon}'] || SVGS.water))">`
+      : (SVGS[it.icon] || SVGS.water);
     card.innerHTML = `
       <div class="card-visual">
-        ${SVGS[it.icon] || SVGS.water}
-        <span class="unit-chip">${it.unit}</span>
+        ${visual}
+        <span class="plat-badge ${isToss ? "toss" : "coupang"}">${it.platform}</span>
       </div>
       <div class="card-body">
-        <div class="badges">
-          <span class="badge ${isToss ? "toss" : "coupang"}">${it.platform}</span>
-          <span class="badge kind">${it.kind}</span>
-        </div>
         <h3 class="card-title">${it.title}</h3>
-        <p class="card-desc">${it.desc}</p>
+        ${it.orig > 0 ? `<span class="price-orig">${formatPrice(it.orig)}</span>` : ""}
         <div class="price-row">
-          <strong class="price-now">${formatPrice(it.price)}</strong>
-          ${it.orig > 0 ? `<span class="price-orig">${formatPrice(it.orig)}</span>` : ""}
           ${it.disc > 0 ? `<span class="price-disc">${it.disc}%</span>` : ""}
+          <strong class="price-now">${formatPrice(it.price)}</strong>
         </div>
+        <span class="unit-chip">${it.unit}</span>
+        <p class="card-desc">${it.desc}</p>
         <button class="btn-check" data-modal="${it.id}">선택 이유·체크포인트 ›</button>
         ${link
           ? `<a class="btn-buy ${isToss ? "toss" : "coupang"}" href="${link}" target="_blank" rel="noopener noreferrer">${isToss ? "토스쇼핑에서 보기" : "쿠팡에서 보기"}</a>`
@@ -1179,7 +756,7 @@ document.getElementById("modal-backdrop").addEventListener("click", e => {
 
 document.getElementById("copy-promo-btn").addEventListener("click", () => {
   const text = [
-    "🛒 12월 11일 금요일, 오늘의 생필품 최저가 20선 정리!",
+    "🛒 12월 11일 금요일, 오늘의 생필품 최저가 모음!",
     "• 쿠팡 골드박스: 퍼실 캡슐세제 40입(18,040원) / 트리오 주방세제 3.6L(5,650원) / 스카트 유리청소티슈 4팩(6,770원)",
     "• 쿠팡 단가최저: 탐사 생수 2L×36개(1L 222원) / 코멧 휴지 60롤(12.2원/m) / 리퀴드 유연제 10L(1L 794원)",
     "• 토스 하루특가: 스파클 2L×24병(11,400원) / 빌리스 캡슐세제 200개입(8,930원) / 수뜰리에 유연제 10L(8,900원)",
@@ -1212,6 +789,7 @@ document.getElementById("export-html-btn").addEventListener("click", () => {
   showToast("배포용 index.html을 저장했어요!");
 });
 
+updateCounts();
 render();
 </script>
 </body>
