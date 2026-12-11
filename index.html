@@ -85,13 +85,8 @@
   .modal-sec ul { padding-left: 18px; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: #222; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .25s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .deals-box { margin: 14px 12px 0; background: linear-gradient(135deg, #0064ff, #3d8bff); color: #fff; border-radius: 16px; padding: 18px 16px 16px; box-shadow: 0 6px 18px rgba(0,100,255,.22); }
-  .deals-box .tag { display: inline-block; font-size: 11.5px; font-weight: 800; background: rgba(255,255,255,.22); padding: 3px 8px; border-radius: 999px; }
-  .deals-box h2 { font-size: 20px; font-weight: 900; margin-top: 8px; line-height: 1.3; }
-  .deals-box p { font-size: 13px; opacity: .92; margin-top: 4px; line-height: 1.5; }
-  .deals-btn { display: block; margin-top: 14px; background: #fff; color: #0064ff; text-align: center; text-decoration: none; font-weight: 900; font-size: 16px; padding: 14px; border-radius: 12px; }
-  .deals-box small { display: block; margin-top: 8px; font-size: 11px; opacity: .85; }
-  @media (min-width: 640px) { .deals-box { margin: 16px 16px 0; display: grid; grid-template-columns: 1fr 280px; gap: 6px 20px; align-items: center; } .deals-btn { margin-top: 0; grid-row: 1 / 3; grid-column: 2; } }
+  .cat-link { flex: none; display: inline-flex; align-items: center; text-decoration: none; border: 1px solid var(--toss); background: var(--toss-soft); color: var(--toss);
+              border-radius: 999px; padding: 7px 13px; font-size: 13.5px; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -118,15 +113,6 @@
     </div>
   </section>
 
-  <section class="deals-box">
-    <div>
-      <span class="tag">토스쇼핑</span>
-      <h2>토스 특가 모음</h2>
-      <p>60일 내 최저가 선착순 특가를 한곳에서 모두 볼 수 있어요.</p>
-      <small>토스 쇼핑쉐어 링크로, 구매 시 일정액의 수수료를 받을 수 있어요.</small>
-    </div>
-    <a class="deals-btn" href="https://toss.shopping/_m/TcNNI6ub" target="_blank" rel="noopener noreferrer">토스 특가 모음 전체 보기 ›</a>
-  </section>
 
   <section class="admin-bar" id="admin-bar">
     <div class="admin-info">
@@ -148,6 +134,7 @@
       <button class="cat-btn" data-cat="goldbox">쿠팡 골드박스 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="unit">쿠팡 단가최저 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt"></span></button>
+      <a class="cat-link" href="https://toss.shopping/_m/TcNNI6ub" target="_blank" rel="noopener noreferrer">토스 특가모음 ›</a>
     </div>
     <div class="search-sort">
       <input type="search" class="search-input" id="search-input" placeholder="상품명·품목 검색">
