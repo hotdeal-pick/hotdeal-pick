@@ -109,7 +109,7 @@
 <main class="container">
   <section class="hero">
     <h1>오늘 바로 담는 생필품 최저가</h1>
-    <p class="hero-sub">2026년 12월 13일 기준 쿠팡 골드박스·단가최저가와 토스쇼핑 생필품 특가를 단위당 가격까지 한눈에 비교해 보세요.</p>
+    <p class="hero-sub">2026년 12월 14일 기준 쿠팡 골드박스·단가최저가와 토스쇼핑 생필품 특가를 단위당 가격까지 한눈에 비교해 보세요.</p>
     <div class="disclosure">
       이 페이지는 쿠팡 파트너스 및 토스 쇼핑쉐어 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 가격·재고는 실시간으로 변동될 수 있습니다.
     </div>
@@ -127,7 +127,7 @@
 
   <div class="controls-head">
     <h2 id="count-label">상품</h2>
-    <span>2026-12-13 기준</span>
+    <span>2026-12-14 기준</span>
   </div>
 
   <div class="controls-row">
@@ -151,7 +151,7 @@
   <section class="grid" id="product-grid"></section>
 
   <footer class="footer">
-    <div>기준일: 2026년 12월 13일 갱신 · 쿠팡 골드박스 12/13 자 특가 · 쿠팡 단가최저 12/13 확인 · 토스 상품은 개별 쉐어링크</div>
+    <div>기준일: 2026년 12월 14일 갱신 · 쿠팡 골드박스 12/14 자 특가 · 쿠팡 단가최저 12/14 확인 · 토스 상품은 개별 쉐어링크</div>
     <div>마감된 특가는 판매 페이지에서 평소 가격으로 보일 수 있습니다. 구매 전 최종 가격, 와우/무료배송 조건, 수량을 한 번 더 확인하세요.</div>
   </footer>
 </main>
@@ -193,223 +193,203 @@
 const ITEMS = [
   {
     id: "gb_1",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/76383476284976-beeac87e-878a-434d-9b87-acc1ecbc6961.jpg",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "로션",
-    icon: "bag",
-    title: "일리윤 세라마이드 아토 로션 무향, 508ml, 1개",
-    desc: "100ml당 2,892원 · 정가 대비 25%↓",
-    price: 14690,
-    orig: 19500,
-    disc: 25,
-    unit: "100ml당 2,892원",
-    reason: "12월 13일 기준 14,690원(정가 19,500원, 25% 할인)입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrpTvr7dBs"
-  },
-  {
-    id: "gb_2",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/100331567406296-fdc28fdd-a68f-415e-bb71-b5d79cf89c32.jpg",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "휴지",
-    icon: "tissue",
-    title: "깨끗한나라 순수 시그니처 천연펄프 3겹 롤화장지, 27m, 30개입",
-    desc: "롤당 594원 · 정가 대비 36%↓",
-    price: 17820,
-    orig: 27900,
-    disc: 36,
-    unit: "롤당 594원",
-    reason: "12월 13일 기준 17,820원(정가 27,900원, 36% 할인)입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrpUuAGyA0"
-  },
-  {
-    id: "gb_3",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/498427748594674-67f6ca2e-dadd-4469-9ec4-6e59d4920b78.jpg",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "샴푸",
-    icon: "soap",
-    title: "헤드앤숄더 두피 토탈 솔루션 딥클린 샴푸, 1.2L, 1개",
-    desc: "100ml당 1,153원 · 정가 대비 13%↓",
-    price: 13830,
-    orig: 15900,
-    disc: 13,
-    unit: "100ml당 1,153원",
-    reason: "12월 13일 기준 13,830원(정가 15,900원, 13% 할인)입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrpVqUTYE8"
-  },
-  {
-    id: "gb_4",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/1dc3/adad2baa6f5570d584fbf1266981ee3bf3d3a87af15066a484f89740de62.png",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "휴지",
-    icon: "tissue",
-    title: "프리미엄골드3겹 데코 화장지 천연펄프 함유, 30m, 30롤, 2개",
-    desc: "롤당 465원 · 정가 대비 39%↓",
-    price: 27870,
-    orig: 45890,
-    disc: 39,
-    unit: "롤당 465원",
-    reason: "12월 13일 기준 27,870원(정가 45,890원, 39% 할인)입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrpWIi3fO0"
-  },
-  {
-    id: "gb_5",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/259610319417673-0c82f803-0be8-4422-af2a-de9110469104.jpg",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "청소용품",
-    icon: "wipe",
-    title: "홈스타 핑크파워 욕실 찌든때 클리너, 750ml, 2개",
-    desc: "개당 6,250원 · 정가 대비 43%↓",
-    price: 12500,
-    orig: 21800,
-    disc: 43,
-    unit: "개당 6,250원",
-    reason: "12월 13일 기준 12,500원(정가 21,800원, 43% 할인)입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrpZJDaHSK"
-  },
-  {
-    id: "gb_6",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/1025_amir_coupang_oct_80k/8062/e0b58614315141c0971c2c9fa3f4a406d19bd890756f3b7af9d3d313e3e2.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2001621211774469-c52250ad-b1f2-4a3b-a6ba-0c60c40cdd52.png",
     cat: "goldbox",
     platform: "쿠팡 골드박스",
     kind: "세탁세제",
     icon: "detergent",
-    title: "네이쳐러브메레 유아 오리지널 세제 리필형 허브가든향, 1300ml, 2개",
-    desc: "1L당 4,154원 · 정가 대비 43%↓",
-    price: 10800,
-    orig: 18900,
-    disc: 43,
-    unit: "1L당 4,154원",
-    reason: "12월 13일 기준 10,800원(정가 18,900원, 43% 할인)입니다.",
+    title: "리큐 진한겔 하이브리드 드럼세탁기용 액상세제 플로럴 부케향 리필, 2.1L, 4개",
+    desc: "100ml당 225원 · 정가 대비 46%↓",
+    price: 18900,
+    orig: 35600,
+    disc: 46,
+    unit: "100ml당 225원",
+    reason: "12월 14일 기준 18,900원(정가 35,600원, 46% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp0GUdiV2"
+    url: "https://link.coupang.com/a/jsK5eeeg56"
+  },
+  {
+    id: "gb_2",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1215230169720243-43a16bc2-7293-4620-abbb-da17a2b73c1f.jpg",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "콜라",
+    icon: "water",
+    title: "코카콜라 제로 무라벨, 370ml, 24개",
+    desc: "캔당 905원 · 정가 대비 24%↓",
+    price: 21730,
+    orig: 28600,
+    disc: 24,
+    unit: "캔당 905원",
+    reason: "12월 14일 기준 21,730원(정가 28,600원, 24% 할인)입니다.",
+    checks: [
+      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
+      "옵션과 구성 수량이 맞는지 확인하세요."
+    ],
+    url: "https://link.coupang.com/a/jsK6ekJd7I"
+  },
+  {
+    id: "gb_3",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/02aa/40ec145013bd14a5f8063326b72c3b6f26a96f636d0758c1f3261724c492.jpg",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "바디워시",
+    icon: "soap",
+    title: "도브 너리싱 바디 워시 딥 모이스처, 4개, 1L",
+    desc: "개당 7,293원 · 정가 대비 79%↓",
+    price: 29170,
+    orig: 139200,
+    disc: 79,
+    unit: "개당 7,293원",
+    reason: "12월 14일 기준 29,170원(정가 139,200원, 79% 할인)입니다.",
+    checks: [
+      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
+      "옵션과 구성 수량이 맞는지 확인하세요."
+    ],
+    url: "https://link.coupang.com/a/jsK7sl0XSe"
+  },
+  {
+    id: "gb_4",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2025/10/15/12/4/45cb9c4b-070c-49ca-a964-f91e402dd103.jpg",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "건전지",
+    icon: "bag",
+    title: "에너자이저 알카라인 AA 건전지, 18개입, 1개",
+    desc: "개당 727원 · 정가 대비 31%↓",
+    price: 13080,
+    orig: 18980,
+    disc: 31,
+    unit: "개당 727원",
+    reason: "12월 14일 기준 13,080원(정가 18,980원, 31% 할인)입니다.",
+    checks: [
+      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
+      "옵션과 구성 수량이 맞는지 확인하세요."
+    ],
+    url: "https://link.coupang.com/a/jsK8wTAfSe"
+  },
+  {
+    id: "gb_5",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/72ec/15d08ae474029b3596bb009823cf966364b8a18c8bc7a0e44674c05d17d1.jpg",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "소독티슈",
+    icon: "wipe",
+    title: "그린핑거 엠보싱 소독티슈 캡형, 1개입, 10개",
+    desc: "개당 1,790원",
+    price: 17900,
+    orig: 0,
+    disc: 0,
+    unit: "개당 1,790원",
+    reason: "12월 14일 기준 17,900원입니다.",
+    checks: [
+      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
+      "옵션과 구성 수량이 맞는지 확인하세요."
+    ],
+    url: "https://link.coupang.com/a/jsK9yAL43w"
+  },
+  {
+    id: "gb_6",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/06/24/11/3/b8488f0d-9ea2-4b22-a430-7cccd5da01e3.png",
+    cat: "goldbox",
+    platform: "쿠팡 골드박스",
+    kind: "커피",
+    icon: "bag",
+    title: "이디야 더 진한 스페셜 골드블렌드 커피믹스, 12g, 100개입, 1개",
+    desc: "개당 199원 · 정가 대비 20%↓",
+    price: 19900,
+    orig: 24900,
+    disc: 20,
+    unit: "개당 199원",
+    reason: "12월 14일 기준 19,900원(정가 24,900원, 20% 할인)입니다.",
+    checks: [
+      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
+      "옵션과 구성 수량이 맞는지 확인하세요."
+    ],
+    url: "https://link.coupang.com/a/jsLaZGBpNk"
   },
   {
     id: "gb_7",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/17821381792703-2085306a-6ab6-4305-b53e-ae6d518cc848.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/314043540549022-54b8e223-0bc6-4b99-bf17-0901f279ecd6.jpg",
     cat: "goldbox",
     platform: "쿠팡 골드박스",
-    kind: "섬유유연제",
-    icon: "detergent",
-    title: "스너글 실내건조 섬유유연제 허거블 선샤인 본품, 2L, 1개",
-    desc: "1L당 5,450원 · 정가 대비 42%↓",
-    price: 10900,
-    orig: 18900,
-    disc: 42,
-    unit: "1L당 5,450원",
-    reason: "12월 13일 기준 10,900원(정가 18,900원, 42% 할인)입니다.",
+    kind: "김",
+    icon: "rice",
+    title: "곰곰 광천 들기름 도시락김, 4g, 32개",
+    desc: "개당 285원 · 정가 대비 24%↓",
+    price: 9110,
+    orig: 12000,
+    disc: 24,
+    unit: "개당 285원",
+    reason: "12월 14일 기준 9,110원(정가 12,000원, 24% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqubgHvki"
+    url: "https://link.coupang.com/a/jsLbYqqmWW"
   },
   {
     id: "gb_8",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/1025_amir_coupang_oct_80k/5c51/451db6536ed849e1a82ef6d8262d450bafd74f73670967b5eb0e401d9fbf.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/42717724895218-dfac3d2c-5bbb-411f-9b0b-ac87a7cf9db1.jpg",
     cat: "goldbox",
     platform: "쿠팡 골드박스",
-    kind: "주방용품",
-    icon: "wipe",
-    title: "스카치브라이트 제로 스크래치 스펀지 수세미, 10개입, 1개",
-    desc: "개당 1,250원 · 정가 대비 61%↓",
-    price: 12500,
-    orig: 32250,
-    disc: 61,
-    unit: "개당 1,250원",
-    reason: "12월 13일 기준 12,500원(정가 32,250원, 61% 할인)입니다.",
+    kind: "훈제오리",
+    icon: "bag",
+    title: "다향 훈제오리, 600g, 1개",
+    desc: "100g당 2,117원 · 정가 대비 24%↓",
+    price: 12700,
+    orig: 16900,
+    disc: 24,
+    unit: "100g당 2,117원",
+    reason: "12월 14일 기준 12,700원(정가 16,900원, 24% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqwA5doHs"
+    url: "https://link.coupang.com/a/jsLc78MDwi"
   },
   {
     id: "gb_9",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2494822962977525-b7062d7c-231a-4284-92e5-20588a0a0b85.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/12704879161224-c7e2e331-581d-4056-bc9e-203dab704693.jpg",
     cat: "goldbox",
     platform: "쿠팡 골드박스",
-    kind: "주방용품",
-    icon: "bag",
-    title: "코멧 더블 지퍼백 중형 50매 + 대형 50매",
-    desc: "매당 99원 · 정가 대비 17%↓",
-    price: 9890,
-    orig: 11900,
-    disc: 17,
-    unit: "매당 99원",
-    reason: "12월 13일 기준 9,890원(정가 11,900원, 17% 할인)입니다.",
+    kind: "수분크림",
+    icon: "soap",
+    title: "솔루시안 PDRN + EGF 리바이탈라이징 크림, 1개, 50ml",
+    desc: "10ml당 2,380원 · 정가 대비 50%↓",
+    price: 11900,
+    orig: 24000,
+    disc: 50,
+    unit: "10ml당 2,380원",
+    reason: "12월 14일 기준 11,900원(정가 24,000원, 50% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqxE4pTUG"
+    url: "https://link.coupang.com/a/jsLd6tGaKy"
   },
   {
     id: "gb_10",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/357720465227725-13ca924d-594d-4783-9602-2bb0730c31ca.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/361c0285-6f97-4b38-9c24-c921adecae07912968904369409929.png",
     cat: "goldbox",
     platform: "쿠팡 골드박스",
     kind: "생수",
     icon: "water",
-    title: "동원샘물 무라벨, 500ml, 60개",
-    desc: "병당 207원 · 정가 대비 36%↓",
-    price: 12420,
-    orig: 19440,
-    disc: 36,
-    unit: "병당 207원",
-    reason: "12월 13일 기준 12,420원(정가 19,440원, 36% 할인)입니다.",
+    title: "풀무원샘물 생수 무라벨, 1L, 24개",
+    desc: "병당 436원 · 정가 대비 20%↓",
+    price: 10460,
+    orig: 13200,
+    disc: 20,
+    unit: "병당 436원",
+    reason: "12월 14일 기준 10,460원(정가 13,200원, 20% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqyBJHQFo"
-  },
-  {
-    id: "gb_11",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/05/12/17/8/0036cd82-fa8c-4460-85bf-ed9e03f8c5a7.png",
-    cat: "goldbox",
-    platform: "쿠팡 골드박스",
-    kind: "주방용품",
-    icon: "wipe",
-    title: "크리넥스 빨아쓰는 위생행주 MAX, 72개입, 4개",
-    desc: "장당 34원",
-    price: 9900,
-    orig: 9900,
-    disc: 0,
-    unit: "장당 34원",
-    reason: "12월 13일 기준 9,900원입니다.",
-    checks: [
-      "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
-      "옵션과 구성 수량이 맞는지 확인하세요."
-    ],
-    url: "https://link.coupang.com/a/jrqzDjQY7o"
+    url: "https://link.coupang.com/a/jsM75OzjoG"
   },
   {
     id: "un_1",
@@ -419,217 +399,217 @@ const ITEMS = [
     kind: "생수",
     icon: "water",
     title: "탐사 샘물 무라벨, 2L, 36개",
-    desc: "1L당 222원 · 정가 대비 47%↓",
+    desc: "1L당 222원 · 정가 대비 46%↓",
     price: 15990,
     orig: 29940,
-    disc: 47,
+    disc: 46,
     unit: "1L당 222원",
-    reason: "12월 13일 기준 15,990원(정가 29,940원, 47% 할인)입니다.",
+    reason: "12월 14일 기준 15,990원(정가 29,940원, 46% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp4NqI0cK"
+    url: "https://link.coupang.com/a/jsLfKf0Y7O"
   },
   {
     id: "un_2",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/101541717288379-1e216573-e4d2-492f-af77-61c51d2f198b.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/309871857093454-502cada7-542f-4933-bec1-571a3d583560.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "휴지",
     icon: "tissue",
-    title: "코멧 순백 3겹 라벤더 바닐라 롤화장지, 30m, 30롤, 2개",
-    desc: "롤당 367원 · 정가 대비 45%↓",
-    price: 21990,
-    orig: 39900,
-    disc: 45,
-    unit: "롤당 367원",
-    reason: "12월 13일 기준 21,990원(정가 39,900원, 45% 할인)입니다.",
+    title: "코멧 베이직 2겹 롤화장지 40m, 30개입, 1개",
+    desc: "롤당 413원 · 정가 대비 26%↓",
+    price: 12400,
+    orig: 16900,
+    disc: 26,
+    unit: "롤당 413원",
+    reason: "12월 14일 기준 12,400원(정가 16,900원, 26% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp5PvXbgG"
+    url: "https://link.coupang.com/a/jsLqLnX0Hk"
   },
   {
     id: "un_3",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/e4f5/ea319f0c7c25d7772150f7498d7d3abaad0390146c86a238bf912fbc9cf3.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/09/17/15/7/0e350026-e5fe-4202-bea4-58b0c9c97ff9.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "물티슈",
     icon: "wipe",
-    title: "땡큐 물티슈 캡형, 100매, 20팩",
-    desc: "장당 7원 · 정가 대비 22%↓",
-    price: 13990,
-    orig: 17900,
-    disc: 22,
-    unit: "장당 7원",
-    reason: "12월 13일 기준 13,990원(정가 17,900원, 22% 할인)입니다.",
+    title: "맘스럽 아토 클래식 물티슈 캡형, 40g, 100매입, 10개",
+    desc: "장당 6원",
+    price: 5990,
+    orig: 5990,
+    disc: 0,
+    unit: "장당 6원",
+    reason: "12월 14일 기준 5,990원입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp6RbDwS4"
+    url: "https://link.coupang.com/a/jsLukbfhBZ"
   },
   {
     id: "un_4",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/37798732751039-9155167b-385c-4976-b5aa-def64293eec8.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/9cdd/589cd0d9cec003218c934c974dbf7e0f95acf288fb5b8a980dac341163fc.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "세탁세제",
     icon: "detergent",
-    title: "탐사 파워워시 액체세제 본품, 2.5L, 4개",
-    desc: "1L당 1,099원 · 정가 대비 26%↓",
-    price: 10990,
-    orig: 14900,
-    disc: 26,
-    unit: "1L당 1,099원",
-    reason: "12월 13일 기준 10,990원(정가 14,900원, 26% 할인)입니다.",
+    title: "맘스럽 스윗코튼 액체세제 2.5LX4개 고농축 프리미엄 무독성인증 실내건조 세탁세제, 4개, 2.5L",
+    desc: "1L당 699원 · 정가 대비 49%↓",
+    price: 6990,
+    orig: 13900,
+    disc: 49,
+    unit: "1L당 699원",
+    reason: "12월 14일 기준 6,990원(정가 13,900원, 49% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp7NwYVTU"
+    url: "https://link.coupang.com/a/jsLwBSLYuO"
   },
   {
     id: "un_5",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/51979164195699-5465ea1a-1693-4cd7-84b1-f4e3f3b262a7.png",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/fdb0/c7d620ba1830c199a448da0207a10f0d9db0220e83704592e2b267a75408.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "섬유유연제",
     icon: "detergent",
-    title: "리퀴드 실내건조 대용량 고농축 섬유유연제 퓨어프리지아향 본품, 2.5L, 4개",
-    desc: "1L당 840원 · 정가 대비 32%↓",
-    price: 8400,
-    orig: 12280,
-    disc: 32,
-    unit: "1L당 840원",
-    reason: "12월 13일 기준 8,400원(정가 12,280원, 32% 할인)입니다.",
+    title: "맘스럽 퍼퓸부케 섬유유연제 프랑스 향수첨가 에이프릴 핑크로즈향 실내건조형 구연산첨가 프리미엄, 2.5L, 4개",
+    desc: "1L당 697원 · 정가 대비 45%↓",
+    price: 6970,
+    orig: 12900,
+    disc: 45,
+    unit: "1L당 697원",
+    reason: "12월 14일 기준 6,970원(정가 12,900원, 45% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp8K2RilU"
+    url: "https://link.coupang.com/a/jsLyzq31VI"
   },
   {
     id: "un_6",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/104668365196847-23c1fd12-c627-4504-a4a1-15642b9de4bb.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/2026/02/18/9/2/90244aa0-f657-4d54-847d-0f47f1ca0f51.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "쌀",
     icon: "rice",
-    title: "곰곰 2026년산 햅쌀 소중한 우리쌀 상등급, 10kg, 1개",
-    desc: "1kg당 4,280원",
-    price: 42800,
-    orig: 0,
+    title: "자연이삭 2026년산 향쌀 백미 보통등급, 10kg, 1개",
+    desc: "1kg당 2,990원",
+    price: 29900,
+    orig: 29900,
     disc: 0,
-    unit: "1kg당 4,280원",
-    reason: "12월 13일 기준 42,800원입니다.",
+    unit: "1kg당 2,990원",
+    reason: "12월 14일 기준 29,900원입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrp9JM9TAO"
+    url: "https://link.coupang.com/a/jsLAWwUBk4"
   },
   {
     id: "un_7",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/138029854365389-836c01be-4383-42f6-a36c-8e518ed20257.png",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1058553398768837-6426ca05-5c3b-422a-b444-ab4931ec7084.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "라면",
     icon: "bag",
-    title: "신라면, 120g, 20개",
-    desc: "개당 781원",
-    price: 15610,
-    orig: 0,
+    title: "삼양라면, 20개",
+    desc: "개당 605원",
+    price: 12090,
+    orig: 12090,
     disc: 0,
-    unit: "개당 781원",
-    reason: "12월 13일 기준 15,610원입니다.",
+    unit: "개당 605원",
+    reason: "12월 14일 기준 12,090원입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqaLHaW9k"
+    url: "https://link.coupang.com/a/jsLCSSx9y0"
   },
   {
     id: "un_8",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/image_audit/advertiser/1753064227104/cb12d7e3-b64d-4bc3-8b8b-3226037d5115.png",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/5b61/dcafebd42202f7095a4a82117d3a008f5995cb84e5e8e547bed8f11308df.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "커피",
     icon: "bag",
-    title: "카누 다크 로스트 아메리카노 미니, 0.9g, 100개",
-    desc: "개당 240원",
-    price: 24020,
-    orig: 0,
-    disc: 0,
-    unit: "개당 240원",
-    reason: "12월 13일 기준 24,020원입니다.",
+    title: "프렌치카페 카페믹스, 11g, 200개입, 1개",
+    desc: "개당 98원 · 정가 대비 18%↓",
+    price: 19540,
+    orig: 24000,
+    disc: 18,
+    unit: "개당 98원",
+    reason: "12월 14일 기준 19,540원(정가 24,000원, 18% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqbJpOQSG"
+    url: "https://link.coupang.com/a/jsLEvDrES4"
   },
   {
     id: "un_9",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/8635879672682-390a4f7e-39b0-4cb8-91d0-26509ed63ba9.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/374434378040462-b72ad874-5108-4798-b88d-5e2903161290.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "키친타월",
     icon: "tissue",
-    title: "코멧 깨끗한 천연펄프 키친타올 롤형 3겹, 160매, 12롤, 1개",
-    desc: "롤당 916원 · 정가 대비 19%↓",
-    price: 10990,
-    orig: 13500,
-    disc: 19,
+    title: "코멧 천연펄프 실속 키친타올 2겹 250매, 12개, 2개",
+    desc: "롤당 916원 · 정가 대비 45%↓",
+    price: 21990,
+    orig: 40000,
+    disc: 45,
     unit: "롤당 916원",
-    reason: "12월 13일 기준 10,990원(정가 13,500원, 19% 할인)입니다.",
+    reason: "12월 14일 기준 21,990원(정가 40,000원, 45% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqcGOMf6q"
+    url: "https://link.coupang.com/a/jsLFZZ1Miq"
   },
   {
     id: "un_10",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/1025_amir_coupang_oct_80k/9e82/6e7a8820fa59482369d14f1798734398d2453799ff289dcdffb222c413d1.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/0e3f/f386aa2f0d8186a4d486104409a2cb9d55cdf01ca31db421ea2ac74da9b8.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "주방세제",
     icon: "soap",
-    title: "탐사 베이킹소다 주방세제 레몬향, 780ml, 4개",
-    desc: "1L당 3,106원 · 정가 대비 35%↓",
-    price: 9690,
-    orig: 14990,
-    disc: 35,
-    unit: "1L당 3,106원",
-    reason: "12월 13일 기준 9,690원(정가 14,990원, 35% 할인)입니다.",
+    title: "크로바 골드퐁 주방세제, 13L, 1개",
+    desc: "1L당 827원 · 정가 대비 10%↓",
+    price: 10750,
+    orig: 12000,
+    disc: 10,
+    unit: "1L당 827원",
+    reason: "12월 14일 기준 10,750원(정가 12,000원, 10% 할인)입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqdKkJ4U0"
+    url: "https://link.coupang.com/a/jsLHSOfoYu"
   },
   {
     id: "un_11",
-    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/442581797255284-d70e48d9-65a8-47d1-b673-55bff38fde5b.jpg",
+    img: "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/images/2016/07/25/11/6/af7b25e6-e3b3-4ccf-8a06-9e9c5e663678.jpg",
     cat: "unit",
     platform: "쿠팡 단가최저",
     kind: "치약",
     icon: "brush",
-    title: "페리오 캐비티케어 알파 불소치약, 160g, 6개",
-    desc: "개당 1,197원",
-    price: 7180,
-    orig: 0,
+    title: "페리오 뉴 후레쉬 플러스치약, 150g, 24개",
+    desc: "개당 635원",
+    price: 15250,
+    orig: 15250,
     disc: 0,
-    unit: "개당 1,197원",
-    reason: "12월 13일 기준 7,180원입니다.",
+    unit: "개당 635원",
+    reason: "12월 14일 기준 15,250원입니다.",
     checks: [
       "가격과 재고는 실시간으로 바뀔 수 있으니 주문 전 확인하세요.",
       "옵션과 구성 수량이 맞는지 확인하세요."
     ],
-    url: "https://link.coupang.com/a/jrqeO3krtc"
+    url: "https://link.coupang.com/a/jsLJERQhuT"
   },
   {
     id: "ts_1",
