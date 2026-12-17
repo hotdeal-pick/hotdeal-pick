@@ -7,9 +7,6 @@ on:
         description: "미니앱(index.html)에 바로 반영할까요? (false면 미리보기만)"
         type: boolean
         default: false
-  push:
-    branches: ["claude/project-thread-k88unw"]
-    paths: ["scripts/coupang.mjs", ".github/workflows/coupang.yml"]
 
 permissions:
   contents: write
