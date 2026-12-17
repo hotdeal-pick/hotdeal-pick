@@ -167,7 +167,13 @@ async function main() {
   }
   for (const it of items) if (!next.includes(it) && !replaced.includes(it.cat) && !["goldbox", "unit", "appliance", "food", "beauty", "toss"].includes(it.cat)) next.push(it);
   const body = JSON.stringify(next, null, 2).replace(/^(\s*)"([A-Za-z_]\w*)": /gm, "$1$2: ");
-  const out = html.replace(re, () => `const ITEMS = ${body};\n\nconst SVGS`);
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  const ymd = k.toISOString().slice(0, 10);
+  const longDate = `${k.getUTCFullYear()}년 ${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일`;
+  const out = html
+    .replace(re, () => `const ITEMS = ${body};\n\nconst SVGS`)
+    .replace(/(<div class="controls-head">[\s\S]*?<span>)\d{4}-\d{2}-\d{2} 기준/, `$1${ymd} 기준`)
+    .replace(/(<p class="hero-sub">)\d{4}년 \d{1,2}월 \d{1,2}일 기준/, `$1${longDate} 기준`);
   fs.writeFileSync("preview/index.preview.html", out);
   if (APPLY) {
     if (!replaced.length) { console.error("받은 상품이 없어 index.html 은 그대로 둡니다."); process.exit(1); }
