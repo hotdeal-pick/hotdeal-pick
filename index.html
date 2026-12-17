@@ -5508,13 +5508,14 @@ function liveItems() {
   return ITEMS.filter(it => !HIDDEN_CATS.has(it.cat) && isLive(it));
 }
 
+const SHOW_EMPTY_BTNS = new URLSearchParams(location.search).has("preview");
 function updateCounts() {
   const live = liveItems();
   document.querySelectorAll(".cat-btn").forEach(btn => {
     const cat = btn.dataset.cat;
     const n = cat === "all" ? live.length : live.filter(it => it.cat === cat).length;
     btn.querySelector(".cnt").textContent = n;
-    btn.style.display = (cat !== "all" && n === 0) ? "none" : "";
+    btn.style.display = (cat !== "all" && n === 0 && !SHOW_EMPTY_BTNS) ? "none" : "";
   });
 }
 
