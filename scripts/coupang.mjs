@@ -18,13 +18,17 @@ const SOURCES = [
   { cat: "appliance", prefix: "ap", platform: "쿠팡 가전·디지털", label: "가전디지털 베스트", path: "/products/bestcategories/1016", limit: 50 },
   { cat: "food", prefix: "fd", platform: "쿠팡 식품·프레시", label: "식품 베스트", path: "/products/bestcategories/1012", limit: 50 },
   { cat: "beauty", prefix: "bt", platform: "쿠팡 뷰티·건강", label: "뷰티 베스트", path: "/products/bestcategories/1010", limit: 50 },
-  { cat: "living", prefix: "lv", platform: "쿠팡 생활용품", label: "생활용품 베스트", path: "/products/bestcategories/1014", limit: 30 },
-  { cat: "kitchen", prefix: "kt", platform: "쿠팡 주방용품", label: "주방용품 베스트", path: "/products/bestcategories/1013", limit: 30 },
-  { cat: "baby", prefix: "bb", platform: "쿠팡 출산·유아동", label: "출산·유아동 베스트", path: "/products/bestcategories/1011", limit: 30 },
+  { cat: "home", prefix: "hm", platform: "쿠팡 생활·주방", label: "생활용품 베스트", path: "/products/bestcategories/1014", limit: 30 },
+  { cat: "home", prefix: "hm", platform: "쿠팡 생활·주방", label: "주방용품 베스트", path: "/products/bestcategories/1013", limit: 30 },
+  { cat: "fashion", prefix: "fs", platform: "쿠팡 패션", label: "여성패션 베스트", path: "/products/bestcategories/1001", limit: 30 },
+  { cat: "fashion", prefix: "fs", platform: "쿠팡 패션", label: "남성패션 베스트", path: "/products/bestcategories/1002", limit: 30 },
+  { cat: "kids", prefix: "kd", platform: "쿠팡 유아·키즈", label: "출산·유아동 베스트", path: "/products/bestcategories/1011", limit: 30 },
+  { cat: "kids", prefix: "kd", platform: "쿠팡 유아·키즈", label: "유아동패션 베스트", path: "/products/bestcategories/1030", limit: 30 },
+  { cat: "sports", prefix: "sp", platform: "쿠팡 스포츠·레저", label: "스포츠·레저 베스트", path: "/products/bestcategories/1017", limit: 30 },
   { cat: "pet", prefix: "pt", platform: "쿠팡 반려동물", label: "반려동물 베스트", path: "/products/bestcategories/1029", limit: 30 },
 ];
 // 미니앱 분류 순서 (unit 단가최저는 사이트에서 숨겼지만 데이터는 남겨 둠)
-const ORDER = ["goldbox", "unit", "appliance", "food", "beauty", "living", "kitchen", "baby", "pet", "toss"];
+const ORDER = ["goldbox", "unit", "appliance", "food", "beauty", "home", "fashion", "kids", "sports", "pet", "toss"];
 
 function signedDate() {
   const d = new Date();
@@ -129,10 +133,13 @@ async function main() {
     const { status, body } = await call(src.path, params);
     const list = status === 200 && body?.rCode === "0" ? asList(body) : [];
     if (list[0]) rawKeys[src.cat] = Object.keys(list[0]);
-    fetched[src.cat] = list
-      .map((p, i) => toItem(src, p, i, today))
-      .filter((it) => it.title && it.url && it.price > 0)
-      .map((it, i) => ({ ...it, id: `${src.prefix}_${i + 1}` }));
+    // 같은 분류에 여러 출처(생활+주방)를 합칠 때는 이어 붙이고, 같은 상품은 한 번만
+    const prev = fetched[src.cat] || [];
+    const seen = new Set(prev.map((it) => it.pid || it.title));
+    const add = list
+      .map((p, i) => ({ ...toItem(src, p, i, today), pid: String(p.productId ?? "") }))
+      .filter((it) => it.title && it.url && it.price > 0 && !seen.has(it.pid || it.title));
+    fetched[src.cat] = [...prev, ...add].map((it, i) => ({ ...it, id: `${src.prefix}_${i + 1}` }));
   }
 
   fs.mkdirSync("preview", { recursive: true });
@@ -165,7 +172,8 @@ async function main() {
   const m = html.match(re);
   if (!m) throw new Error("index.html 에서 ITEMS 를 못 찾았어요.");
   const items = eval(m[1]);
-  const replaced = SOURCES.filter((s) => fetched[s.cat].length > 0).map((s) => s.cat);
+  for (const c in fetched) fetched[c] = fetched[c].map(({ pid, ...rest }) => rest);
+  const replaced = [...new Set(SOURCES.filter((s) => fetched[s.cat].length > 0).map((s) => s.cat))];
   const next = [];
   for (const cat of ORDER) {
     if (replaced.includes(cat)) next.push(...fetched[cat]);
