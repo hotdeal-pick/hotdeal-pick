@@ -1,6 +1,10 @@
 name: 쿠팡 상품 불러오기 (직접 실행)
 
 on:
+  # 매일 오전 9시·오후 6시 (한국 시간) 자동 갱신. 깃허브 사정으로 몇 분~수십 분 늦을 수 있음
+  schedule:
+    - cron: "0 0 * * *"
+    - cron: "0 9 * * *"
   workflow_dispatch:
     inputs:
       apply:
@@ -27,7 +31,7 @@ jobs:
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
-        run: node scripts/coupang.mjs ${{ inputs.apply == true && '--apply' || '' }}
+        run: node scripts/coupang.mjs ${{ (github.event_name == 'schedule' || inputs.apply == true) && '--apply' || '' }}
       - name: 미리보기 보관
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,7 +40,7 @@ jobs:
           path: preview/
           if-no-files-found: ignore
       - name: 미니앱 반영
-        if: ${{ inputs.apply == true }}
+        if: ${{ github.event_name == 'schedule' || inputs.apply == true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
