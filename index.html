@@ -60,9 +60,11 @@
     .hero h1 { font-size: 16px; line-height: 1.25; }
     .hero-sub { display: none; }
     .price-note { margin-top: 2px; font-size: 10.5px; line-height: 1.3; }
-    .cat-btn { padding: 5px 10px; font-size: 12.5px; }
+    .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+            margin-right: -16px; padding-right: 28px; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+    .cat-btn { padding: 5px 10px; font-size: 12.5px; white-space: nowrap; }
     .cat-btn .pfx { display: none; }
-    .cats .cat-link { padding: 5px 10px; font-size: 12.5px; }
+    .cats .cat-link { padding: 5px 10px; font-size: 12.5px; white-space: nowrap; }
   }
   @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 16px; } .controls-row { flex-direction: row; justify-content: space-between; } .search-sort { width: 360px; } }
   @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } .hero { border-radius: 0 0 18px 18px; padding: 30px 28px 24px; } .hero h1 { font-size: 28px; } }
@@ -154,12 +156,12 @@
     <div class="cats" id="cat-group">
       <button class="cat-btn active" data-cat="all">전체 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="goldbox"><span class="pfx">쿠팡 </span>골드박스 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="appliance"><span class="pfx">쿠팡 </span>가전·디지털 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="food"><span class="pfx">쿠팡 </span>식품·프레시 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="beauty"><span class="pfx">쿠팡 </span>뷰티·건강 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="living"><span class="pfx">쿠팡 </span>생활용품 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="kitchen"><span class="pfx">쿠팡 </span>주방용품 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="baby"><span class="pfx">쿠팡 </span>출산·유아동 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="appliance"><span class="pfx">쿠팡 </span>가전 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="food"><span class="pfx">쿠팡 </span>식품 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="beauty"><span class="pfx">쿠팡 </span>뷰티 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="living"><span class="pfx">쿠팡 </span>생활 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="kitchen"><span class="pfx">쿠팡 </span>주방 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="baby"><span class="pfx">쿠팡 </span>유아동 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="pet"><span class="pfx">쿠팡 </span>반려동물 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt"></span></button>
       <a class="cat-link" href="https://toss.shopping/_m/TcNNI6ub" target="_blank" rel="noopener noreferrer">토스 선착순 특가 ›</a>
