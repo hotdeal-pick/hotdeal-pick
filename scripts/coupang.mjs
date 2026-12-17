@@ -140,6 +140,15 @@ async function main() {
     lines.push(`| ${src.platform} | ${a.length} | ${a[0] ? `${a[0].title.slice(0, 40)} / ${fmt(a[0].price)}원` : "-"} |`);
   }
   lines.push("", "응답 필드: " + JSON.stringify(rawKeys));
+  for (const src of SOURCES) {
+    const a = fetched[src.cat].slice(0, 5);
+    if (!a.length) continue;
+    lines.push("", `### ${src.platform} 앞 5개`);
+    for (const it of a) {
+      const host = (u) => { try { return new URL(u).host; } catch { return "-"; } };
+      lines.push(`- ${it.title.slice(0, 50)} / ${fmt(it.price)}원 / ${it.desc} / 링크 ${host(it.url)}${new URL(it.url).pathname.slice(0, 12)} / 사진 ${host(it.img)}`);
+    }
+  }
   const summary = lines.join("\n");
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary + "\n");
