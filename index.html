@@ -60,6 +60,9 @@
     .hero h1 { font-size: 16px; line-height: 1.25; }
     .hero-sub { display: none; }
     .price-note { margin-top: 2px; font-size: 10.5px; line-height: 1.3; }
+    .cat-btn { padding: 5px 10px; font-size: 12.5px; }
+    .cat-btn .pfx { display: none; }
+    .cats .cat-link { padding: 5px 10px; font-size: 12.5px; }
   }
   @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 16px; } .controls-row { flex-direction: row; justify-content: space-between; } .search-sort { width: 360px; } }
   @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, 1fr); } .hero { border-radius: 0 0 18px 18px; padding: 30px 28px 24px; } .hero h1 { font-size: 28px; } }
@@ -128,7 +131,7 @@
 <main class="container">
   <section class="hero">
     <h1>오늘 바로 담는 생필품 최저가</h1>
-    <p class="hero-sub">2026년 12월 18일 기준 쿠팡 골드박스·단가최저가와 가전·식품·뷰티 특가, 토스쇼핑 생필품 특가를 한눈에 비교해 보세요.</p>
+    <p class="hero-sub">2026년 12월 18일 기준 쿠팡 골드박스와 가전·식품·뷰티·생활·주방·유아동·반려동물 베스트, 토스쇼핑 생필품 특가를 한눈에 비교해 보세요.</p>
     <p class="price-note">가격·재고는 실시간으로 변동될 수 있습니다.</p>
   </section>
 
@@ -150,11 +153,14 @@
   <div class="controls-row">
     <div class="cats" id="cat-group">
       <button class="cat-btn active" data-cat="all">전체 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="goldbox">쿠팡 골드박스 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="unit">쿠팡 단가최저 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="appliance">쿠팡 가전·디지털 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="food">쿠팡 식품·프레시 <span class="cnt"></span></button>
-      <button class="cat-btn" data-cat="beauty">쿠팡 뷰티·건강 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="goldbox"><span class="pfx">쿠팡 </span>골드박스 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="appliance"><span class="pfx">쿠팡 </span>가전·디지털 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="food"><span class="pfx">쿠팡 </span>식품·프레시 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="beauty"><span class="pfx">쿠팡 </span>뷰티·건강 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="living"><span class="pfx">쿠팡 </span>생활용품 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="kitchen"><span class="pfx">쿠팡 </span>주방용품 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="baby"><span class="pfx">쿠팡 </span>출산·유아동 <span class="cnt"></span></button>
+      <button class="cat-btn" data-cat="pet"><span class="pfx">쿠팡 </span>반려동물 <span class="cnt"></span></button>
       <button class="cat-btn" data-cat="toss">토스 특가 <span class="cnt"></span></button>
       <a class="cat-link" href="https://toss.shopping/_m/TcNNI6ub" target="_blank" rel="noopener noreferrer">토스 선착순 특가 ›</a>
     </div>
@@ -171,7 +177,7 @@
   <section class="grid" id="product-grid"></section>
 
   <footer class="footer">
-    <div>기준일: 2026년 12월 17일 갱신 · 쿠팡 골드박스 12/17 자 특가 · 쿠팡 단가최저 12/17 확인 · 토스 상품은 개별 쉐어링크</div>
+    <div>쿠팡 상품은 매일 오전 9시·오후 6시에 자동으로 새로 불러와요 · 토스 상품은 개별 쉐어링크</div>
     <div>마감된 특가는 판매 페이지에서 평소 가격으로 보일 수 있습니다. 구매 전 최종 가격, 와우/무료배송 조건, 수량을 한 번 더 확인하세요.</div>
   </footer>
 </main>
@@ -5494,8 +5500,10 @@ function isLive(it) {
   const t = Date.parse(it.addedAt || "");
   return !isNaN(t) && Date.now() - t < TOSS_LIVE_MS;
 }
+// 사이트에서 숨긴 분류 (데이터는 남겨 둠). 단가최저는 2026-12-18 라오님 요청으로 숨김
+const HIDDEN_CATS = new Set(["unit"]);
 function liveItems() {
-  return ITEMS.filter(isLive);
+  return ITEMS.filter(it => !HIDDEN_CATS.has(it.cat) && isLive(it));
 }
 
 function updateCounts() {

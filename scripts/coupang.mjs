@@ -18,7 +18,13 @@ const SOURCES = [
   { cat: "appliance", prefix: "ap", platform: "쿠팡 가전·디지털", label: "가전디지털 베스트", path: "/products/bestcategories/1016", limit: 50 },
   { cat: "food", prefix: "fd", platform: "쿠팡 식품·프레시", label: "식품 베스트", path: "/products/bestcategories/1012", limit: 50 },
   { cat: "beauty", prefix: "bt", platform: "쿠팡 뷰티·건강", label: "뷰티 베스트", path: "/products/bestcategories/1010", limit: 50 },
+  { cat: "living", prefix: "lv", platform: "쿠팡 생활용품", label: "생활용품 베스트", path: "/products/bestcategories/1014", limit: 30 },
+  { cat: "kitchen", prefix: "kt", platform: "쿠팡 주방용품", label: "주방용품 베스트", path: "/products/bestcategories/1013", limit: 30 },
+  { cat: "baby", prefix: "bb", platform: "쿠팡 출산·유아동", label: "출산·유아동 베스트", path: "/products/bestcategories/1011", limit: 30 },
+  { cat: "pet", prefix: "pt", platform: "쿠팡 반려동물", label: "반려동물 베스트", path: "/products/bestcategories/1029", limit: 30 },
 ];
+// 미니앱 분류 순서 (unit 단가최저는 사이트에서 숨겼지만 데이터는 남겨 둠)
+const ORDER = ["goldbox", "unit", "appliance", "food", "beauty", "living", "kitchen", "baby", "pet", "toss"];
 
 function signedDate() {
   const d = new Date();
@@ -161,11 +167,11 @@ async function main() {
   const items = eval(m[1]);
   const replaced = SOURCES.filter((s) => fetched[s.cat].length > 0).map((s) => s.cat);
   const next = [];
-  for (const cat of ["goldbox", "unit", "appliance", "food", "beauty", "toss"]) {
+  for (const cat of ORDER) {
     if (replaced.includes(cat)) next.push(...fetched[cat]);
     else next.push(...items.filter((it) => it.cat === cat));
   }
-  for (const it of items) if (!next.includes(it) && !replaced.includes(it.cat) && !["goldbox", "unit", "appliance", "food", "beauty", "toss"].includes(it.cat)) next.push(it);
+  for (const it of items) if (!next.includes(it) && !replaced.includes(it.cat) && !ORDER.includes(it.cat)) next.push(it);
   const body = JSON.stringify(next, null, 2).replace(/^(\s*)"([A-Za-z_]\w*)": /gm, "$1$2: ");
   const k = new Date(Date.now() + 9 * 3600 * 1000);
   const ymd = k.toISOString().slice(0, 10);

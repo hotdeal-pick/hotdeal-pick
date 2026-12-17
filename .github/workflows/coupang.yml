@@ -27,6 +27,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # 12-18 아침엔 시험 호출이 많았어서, 그날 9시 실행만 0시 25분(UTC)까지 기다렸다가 불러요 (호출 한도 여유 두기)
+      - name: 첫날 호출 간격 두기
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          if [ "$(date -u +%F)" = "2026-12-18" ] && [ "$(date -u +%H)" = "00" ]; then
+            now=$(date -u +%s); until=$(date -u -d '2026-12-18 00:25:00' +%s)
+            [ "$now" -lt "$until" ] && sleep $((until - now)) || true
+          fi
       - name: 쿠팡 API 호출
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
