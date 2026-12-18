@@ -16,7 +16,7 @@ const BASE = "/v2/providers/affiliate_open_api/apis/openapi";
 const SOURCES = [
   { cat: "goldbox", prefix: "gb", platform: "쿠팡 골드박스", label: "골드박스", path: "/products/goldbox", limit: 0 },
   { cat: "appliance", prefix: "ap", platform: "쿠팡 가전·디지털", label: "가전디지털 베스트", path: "/products/bestcategories/1016", limit: 50 },
-  { cat: "food", prefix: "fd", platform: "쿠팡 식품·프레시", label: "식품 베스트", path: "/products/bestcategories/1012", limit: 50 },
+  { cat: "food", prefix: "fd", platform: "쿠팡 식품", label: "식품 베스트", path: "/products/bestcategories/1012", limit: 100 },
   { cat: "beauty", prefix: "bt", platform: "쿠팡 뷰티·건강", label: "뷰티 베스트", path: "/products/bestcategories/1010", limit: 50 },
   { cat: "home", prefix: "hm", platform: "쿠팡 생활·주방", label: "생활용품 베스트", path: "/products/bestcategories/1014", limit: 30 },
   { cat: "home", prefix: "hm", platform: "쿠팡 생활·주방", label: "주방용품 베스트", path: "/products/bestcategories/1013", limit: 30 },
@@ -28,7 +28,7 @@ const SOURCES = [
   { cat: "pet", prefix: "pt", platform: "쿠팡 반려동물", label: "반려동물 베스트", path: "/products/bestcategories/1029", limit: 30 },
 ];
 // 미니앱 분류 순서 (unit 단가최저는 사이트에서 숨겼지만 데이터는 남겨 둠)
-const ORDER = ["goldbox", "unit", "appliance", "food", "beauty", "home", "fashion", "kids", "sports", "pet", "toss"];
+const ORDER = ["goldbox", "unit", "appliance", "food", "fresh", "beauty", "home", "fashion", "kids", "sports", "pet", "toss"];
 
 function signedDate() {
   const d = new Date();
@@ -142,21 +142,31 @@ async function main() {
     fetched[src.cat] = [...prev, ...add].map((it, i) => ({ ...it, id: `${src.prefix}_${i + 1}` }));
   }
 
+  // 식품 베스트 중 쿠팡이 '로켓프레시'로 분류한 상품은 프레시 칸으로 옮기고, 식품 칸엔 나머지만 (라오님 결정 2026-12-18)
+  if (fetched.food?.length) {
+    const isFresh = (it) => it.kind === "로켓프레시";
+    fetched.fresh = fetched.food.filter(isFresh).map((it, i) => ({ ...it, cat: "fresh", platform: "쿠팡 프레시", id: `fr_${i + 1}` }));
+    fetched.food = fetched.food.filter((it) => !isFresh(it)).map((it, i) => ({ ...it, id: `fd_${i + 1}` }));
+  }
+  const CATS = [...new Set([...SOURCES.map((s) => s.cat), "fresh"])].filter((c) => fetched[c]);
+  const NAME = { fresh: "쿠팡 프레시" };
+  for (const s of SOURCES) NAME[s.cat] = s.platform;
+
   fs.mkdirSync("preview", { recursive: true });
   fs.writeFileSync("preview/coupang_preview.json", JSON.stringify({ calls: log, rawKeys, items: fetched }, null, 2));
 
   const lines = ["## 쿠팡 API 시험 결과", "", "| 호출 | 상태 | rCode | 메시지 | 걸린 시간 |", "|---|---|---|---|---|"];
   for (const l of log) lines.push(`| ${l.path} | ${l.status} | ${l.rCode ?? ""} | ${(l.rMessage ?? l.sample ?? "").toString().replace(/\|/g, "/").slice(0, 80)} | ${l.ms}ms |`);
   lines.push("", "| 분류 | 받은 상품 수 | 첫 상품 |", "|---|---|---|");
-  for (const src of SOURCES) {
-    const a = fetched[src.cat];
-    lines.push(`| ${src.platform} | ${a.length} | ${a[0] ? `${a[0].title.slice(0, 40)} / ${fmt(a[0].price)}원` : "-"} |`);
+  for (const cat of CATS) {
+    const a = fetched[cat];
+    lines.push(`| ${NAME[cat]} | ${a.length} | ${a[0] ? `${a[0].title.slice(0, 40)} / ${fmt(a[0].price)}원` : "-"} |`);
   }
   lines.push("", "응답 필드: " + JSON.stringify(rawKeys));
-  for (const src of SOURCES) {
-    const a = fetched[src.cat].slice(0, 5);
+  for (const cat of CATS) {
+    const a = fetched[cat].slice(0, 5);
     if (!a.length) continue;
-    lines.push("", `### ${src.platform} 앞 5개`);
+    lines.push("", `### ${NAME[cat]} 앞 5개`);
     for (const it of a) {
       const host = (u) => { try { return new URL(u).host; } catch { return "-"; } };
       lines.push(`- ${it.title.slice(0, 50)} / ${fmt(it.price)}원 / ${it.desc} / 링크 ${host(it.url)}${new URL(it.url).pathname.slice(0, 12)} / 사진 ${host(it.img)}`);
@@ -173,7 +183,7 @@ async function main() {
   if (!m) throw new Error("index.html 에서 ITEMS 를 못 찾았어요.");
   const items = eval(m[1]);
   for (const c in fetched) fetched[c] = fetched[c].map(({ pid, ...rest }) => rest);
-  const replaced = [...new Set(SOURCES.filter((s) => fetched[s.cat].length > 0).map((s) => s.cat))];
+  const replaced = CATS.filter((c) => fetched[c].length > 0);
   const next = [];
   for (const cat of ORDER) {
     if (replaced.includes(cat)) next.push(...fetched[cat]);
