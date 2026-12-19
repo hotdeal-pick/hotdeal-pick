@@ -24,10 +24,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # 깃허브 예약은 몇 시간씩 늦게 돌 때가 있어서, 예약 실행은 최근 6시간 안에 이미 갱신했으면 건너뜀 (직접 실행은 항상 진행)
+      - name: 중복 갱신 막기
+        id: guard
+        run: |
+          last=$(git log -1 --format=%ct --grep='쿠팡 API 상품 자동 갱신' -- index.html || true)
+          now=$(date +%s)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ $((now - last)) -lt 21600 ]; then
+            echo "최근 6시간 안에 이미 갱신해서 이번 예약은 건너뜀"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: 쿠팡 API 호출
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         env:
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
@@ -40,7 +55,7 @@ jobs:
           path: preview/
           if-no-files-found: ignore
       - name: 미니앱 반영
-        if: ${{ github.event_name == 'schedule' || inputs.apply == true }}
+        if: ${{ steps.guard.outputs.skip != 'true' && (github.event_name == 'schedule' || inputs.apply == true) }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
