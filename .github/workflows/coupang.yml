@@ -1,10 +1,17 @@
-name: 쿠팡 상품 자동 갱신 (매일 9시 17분·18시 17분, 직접 실행도 가능)
+name: 쿠팡 상품 자동 갱신 (매일 아침·저녁, 직접 실행도 가능)
 
 on:
-  # 매일 오전 9시 17분·오후 6시 17분 (한국 시간) 자동 갱신. 정각은 깃허브가 늦추거나 건너뛰는 일이 잦아 비켜 둠
+  # 깃허브 예약은 몇 시간씩 늦거나 빠질 때가 있어서, 아침(9:17~10:47)·저녁(18:17~19:47 KST)에 30분마다 여러 번 울림.
+  # 같은 구간(아침 9시~, 저녁 18시~)에 이미 갱신했으면 나머지는 건너뜀.
   schedule:
     - cron: "17 0 * * *"
+    - cron: "47 0 * * *"
+    - cron: "17 1 * * *"
+    - cron: "47 1 * * *"
     - cron: "17 9 * * *"
+    - cron: "47 9 * * *"
+    - cron: "17 10 * * *"
+    - cron: "47 10 * * *"
   workflow_dispatch:
     inputs:
       apply:
@@ -29,14 +36,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # 깃허브 예약은 몇 시간씩 늦게 돌 때가 있어서, 예약 실행은 최근 6시간 안에 이미 갱신했으면 건너뜀 (직접 실행은 항상 진행)
+      # 예약 실행은 이번 구간(아침 9시~ / 저녁 18시~, 한국 시간)에 이미 갱신했으면 건너뜀 (직접 실행은 항상 진행)
       - name: 중복 갱신 막기
         id: guard
         run: |
           last=$(git log -1 --format=%ct --grep='쿠팡 API 상품 자동 갱신' -- index.html || true)
-          now=$(date +%s)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ $((now - last)) -lt 21600 ]; then
-            echo "최근 6시간 안에 이미 갱신해서 이번 예약은 건너뜀"
+          h=$(TZ=Asia/Seoul date +%H); h=$((10#$h))
+          if [ $h -ge 18 ]; then start=$(TZ=Asia/Seoul date -d 'today 18:00' +%s)
+          elif [ $h -ge 9 ]; then start=$(TZ=Asia/Seoul date -d 'today 09:00' +%s)
+          else start=$(TZ=Asia/Seoul date -d 'yesterday 18:00' +%s); fi
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -n "$last" ] && [ "$last" -ge "$start" ]; then
+            echo "이번 구간에 이미 갱신해서 건너뜀"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
