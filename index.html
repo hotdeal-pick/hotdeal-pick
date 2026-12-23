@@ -122,10 +122,6 @@
       <div class="brand-logo">최</div>
       <span>오늘의 생필품 최저가</span>
     </div>
-    <div class="topbar-actions">
-      <button class="btn-pill" id="copy-promo-btn">홍보글 복사</button>
-      <button class="btn-pill" id="toggle-admin-btn">링크 편집</button>
-    </div>
   </div>
 </header>
 
@@ -137,14 +133,6 @@
   </section>
 
 
-  <section class="admin-bar" id="admin-bar">
-    <div class="admin-info">
-      <strong>내 제휴 링크 관리 모드</strong> · 각 상품 카드 아래 칸에 본인 쿠팡파트너스/토스 링크를 붙여 넣으면 자동 저장돼요.
-    </div>
-    <div class="admin-btns">
-      <button class="btn-primary-sm" id="export-html-btn">배포용 HTML 저장</button>
-    </div>
-  </section>
 
   <div class="controls-head">
     <h2 id="count-label">상품</h2>
@@ -201,19 +189,6 @@
       <ul id="modal-checks"></ul>
     </div>
     <a class="btn-buy coupang" id="modal-buy-btn" target="_blank" rel="noopener noreferrer">상품 보러가기</a>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="promo-backdrop">
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <h3>단톡방·SNS용 홍보 문구</h3>
-      <button class="modal-close" id="promo-close" aria-label="닫기">×</button>
-    </div>
-    <div class="modal-sec">
-      <p style="margin-bottom:8px;">아래 문구를 길게 눌러 복사해서 바로 올리실 수 있어요.</p>
-      <textarea id="promo-text" readonly rows="6" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-sub);color:var(--text);font-size:13px;line-height:1.5;resize:none;"></textarea>
-    </div>
   </div>
 </div>
 
@@ -10805,24 +10780,11 @@ const SVGS = {
   bag: '<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="16" y="14" width="32" height="38" rx="4" fill="#8B5CF6" fill-opacity="0.15" stroke="#7C3AED" stroke-width="2.5"/><path d="M16 22H48" stroke="#7C3AED" stroke-width="2.5"/><rect x="34" y="19" width="8" height="6" rx="2" fill="#7C3AED"/></svg>'
 };
 
-const STORAGE_PREFIX = "rao_deals_link_";
 let activeCat = "all";
-let adminMode = false;
 
 function getSavedLink(id) {
   const item = ITEMS.find(x => x.id === id);
-  try {
-    const saved = localStorage.getItem(STORAGE_PREFIX + id);
-    return saved !== null ? saved : (item?.url || "");
-  } catch {
-    return item?.url || "";
-  }
-}
-
-function saveLink(id, val) {
-  try {
-    localStorage.setItem(STORAGE_PREFIX + id, val.trim());
-  } catch {}
+  return item?.url || "";
 }
 
 function showToast(msg) {
@@ -10903,11 +10865,8 @@ function render() {
         <button class="btn-check" data-modal="${it.id}">선택 이유·체크포인트 ›</button>
         ${link
           ? `<a class="btn-buy ${isToss ? "toss" : "coupang"}" href="${link}" target="_blank" rel="noopener noreferrer">${isToss ? "토스쇼핑에서 보기" : "쿠팡에서 보기"}</a>`
-          : `<button class="btn-buy nolink" data-edit="${it.id}">제휴 링크 등록하기</button>`
+          : ""
         }
-        <div class="link-editor ${adminMode ? "open" : ""}">
-          <input class="link-input" type="url" placeholder="https://link.coupang.com/... 또는 토스 링크" value="${link}" data-link-id="${it.id}">
-        </div>
       </div>
     `;
     grid.appendChild(card);
@@ -10915,20 +10874,6 @@ function render() {
 
   grid.querySelectorAll("[data-modal]").forEach(btn => {
     btn.addEventListener("click", () => openModal(btn.dataset.modal));
-  });
-  grid.querySelectorAll("[data-edit]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (!adminMode) toggleAdmin(true);
-      const inp = grid.querySelector(`[data-link-id="${btn.dataset.edit}"]`);
-      if (inp) inp.focus();
-    });
-  });
-  grid.querySelectorAll("[data-link-id]").forEach(inp => {
-    inp.addEventListener("change", () => {
-      saveLink(inp.dataset.linkId, inp.value);
-      showToast("링크가 저장되었어요");
-      render();
-    });
   });
 }
 
@@ -10947,27 +10892,16 @@ function openModal(id) {
   if (link) {
     buyBtn.href = link;
     buyBtn.textContent = isToss ? "토스쇼핑에서 보기" : "쿠팡에서 보기";
-    buyBtn.onclick = null;
+    buyBtn.style.display = "";
   } else {
     buyBtn.removeAttribute("href");
-    buyBtn.textContent = "제휴 링크 먼저 등록하기";
-    buyBtn.onclick = () => {
-      closeModal();
-      if (!adminMode) toggleAdmin(true);
-    };
+    buyBtn.style.display = "none";
   }
   document.getElementById("modal-backdrop").classList.add("open");
 }
 
 function closeModal() {
   document.getElementById("modal-backdrop").classList.remove("open");
-}
-
-function toggleAdmin(force) {
-  adminMode = typeof force === "boolean" ? force : !adminMode;
-  document.getElementById("admin-bar").classList.toggle("open", adminMode);
-  document.getElementById("toggle-admin-btn").classList.toggle("active", adminMode);
-  render();
 }
 
 document.getElementById("cat-group").addEventListener("click", e => {
@@ -10980,46 +10914,9 @@ document.getElementById("cat-group").addEventListener("click", e => {
 });
 document.getElementById("search-input").addEventListener("input", render);
 document.getElementById("sort-select").addEventListener("change", render);
-document.getElementById("toggle-admin-btn").addEventListener("click", () => toggleAdmin());
 document.getElementById("modal-close").addEventListener("click", closeModal);
 document.getElementById("modal-backdrop").addEventListener("click", e => {
   if (e.target.id === "modal-backdrop") closeModal();
-});
-
-document.getElementById("copy-promo-btn").addEventListener("click", () => {
-  const text = [
-    "[광고] 이 글은 쿠팡 파트너스 및 토스쇼핑 쉐어 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-    "🛒 12월 11일 금요일, 오늘의 생필품 최저가 모음!",
-    "• 쿠팡 골드박스: 퍼실 캡슐세제 40입(18,040원) / 트리오 주방세제 3.6L(5,650원) / 스카트 유리청소티슈 4팩(6,770원)",
-    "• 쿠팡 단가최저: 탐사 생수 2L×36개(1L 222원) / 코멧 휴지 60롤(12.2원/m) / 리퀴드 유연제 10L(1L 794원)",
-    "• 토스 하루특가: 스파클 2L×24병(11,400원) / 빌리스 캡슐세제 200개입(8,930원) / 수뜰리에 유연제 10L(8,900원)",
-    "단가 비교부터 체크포인트까지 한눈에 모아뒀어요 👇"
-  ].join("\n");
-  const ta = document.getElementById("promo-text");
-  ta.value = text;
-  document.getElementById("promo-backdrop").classList.add("open");
-  ta.focus();
-  ta.select();
-});
-document.getElementById("promo-close").addEventListener("click", () => {
-  document.getElementById("promo-backdrop").classList.remove("open");
-});
-document.getElementById("promo-backdrop").addEventListener("click", e => {
-  if (e.target.id === "promo-backdrop") document.getElementById("promo-backdrop").classList.remove("open");
-});
-
-document.getElementById("export-html-btn").addEventListener("click", () => {
-  const baked = ITEMS.map(it => ({ ...it, url: getSavedLink(it.id) }));
-  const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML
-    .replace(/const ITEMS = \[[\s\S]*?\];\n\nconst SVGS/, `const ITEMS = ${JSON.stringify(baked, null, 2)};\n\nconst SVGS`);
-  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "index.html";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  showToast("배포용 index.html을 저장했어요!");
 });
 
 updateCounts();
