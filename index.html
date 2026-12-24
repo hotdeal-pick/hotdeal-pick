@@ -17,7 +17,7 @@
   body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
          background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: -0.2px; }
   button, input, select { font: inherit; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 0 40px; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 0 80px; }
   .hero { background: linear-gradient(120deg, #ff6a2b 0%, #f0302b 100%); color: #fff; padding: 22px 18px 18px; }
   .hero h1 { font-size: 22px; font-weight: 900; line-height: 1.3; }
   .hero-sub { margin-top: 6px; font-size: 13.5px; opacity: .92; line-height: 1.5; }
@@ -85,6 +85,8 @@
   .modal-sec { margin-bottom: 14px; font-size: 14px; line-height: 1.6; color: var(--text-sub); }
   .modal-sec h4 { font-size: 13px; color: var(--text); margin-bottom: 4px; }
   .modal-sec ul { padding-left: 18px; }
+  .to-top { position: fixed; right: calc(14px + env(safe-area-inset-right)); bottom: calc(18px + env(safe-area-inset-bottom)); width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border); background: rgba(255,255,255,.95); color: var(--text-sub); font-size: 20px; font-weight: 700; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.15); cursor: pointer; z-index: 40; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: #222; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: .25s; pointer-events: none; z-index: 60; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .cat-link { flex: none; display: inline-flex; align-items: center; text-decoration: none; border: 1px solid var(--border); background: #fff; color: var(--text-sub);
@@ -10981,6 +10983,16 @@ setInterval(() => {
     render();
   }
 }, 60 * 1000);
+</script>
+<button type="button" class="to-top" id="to-top" aria-label="맨 위로">↑</button>
+<script>
+(function () {
+  const btn = document.getElementById("to-top");
+  const onScroll = () => btn.classList.toggle("show", window.scrollY > 600);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
 </script>
 </body>
 </html>
